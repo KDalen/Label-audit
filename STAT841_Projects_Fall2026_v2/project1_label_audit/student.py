@@ -19,7 +19,7 @@ from project1_label_audit.influence import (
 
 def rank(X_train, y_observed, X_validation, y_validation, p_oof, seed):
     X = X_train.T
-    votes = out_of_fold_votes(DEFAULT_MODELS, X[:, :4], y_observed, seed)
+    votes = out_of_fold_votes(DEFAULT_MODELS, X[:, :2], y_observed, seed)
     disagreement = (np.stack(list(votes.values())) != y_observed).mean(axis=0)
 
     model = classifier().fit(X, y_observed)
