@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
@@ -59,6 +59,7 @@ def main():
     for metric, title, scale, suffix in METRICS:
         print(f"\n{title} (mean across seeds)")
         print(ROW_FORMAT.format("Scenario", "Budget", "Seeds", *METHODS.values()))
+        totals = [Counter() for _ in METHODS]
         for scenario, budget in cases:
             scores = [
                 round(
@@ -69,12 +70,17 @@ def main():
             ]
             best = max(scores)
             best_marker = "*" if scores.count(best) == 1 else "="
+            markers = [best_marker if score == best else "" for score in scores]
+            for counts, marker in zip(totals, markers):
+                counts[marker] += 1
             cells = [
-                f"{score:.2f}{suffix}{best_marker if score == best else ''}"
-                for score in scores
+                f"{score:.2f}{suffix}{marker}"
+                for score, marker in zip(scores, markers)
             ]
             seed_count = len(groups[scenario, budget, "student"])
             print(ROW_FORMAT.format(scenario, budget, seed_count, *cells))
+        records = [f"{counts['*']}/{counts['=']}/{counts['']}" for counts in totals]
+        print(ROW_FORMAT.format("Win/Tie/Loss", "", "", *records))
 
     print("\n* Sole best   = Tied for best (at displayed precision)")
 
