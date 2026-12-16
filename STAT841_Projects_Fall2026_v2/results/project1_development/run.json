@@ -1,0 +1,17 @@
+{
+  "release": "2.0",
+  "project": 1,
+  "split": "development",
+  "seeds": [
+    841,
+    842,
+    843
+  ],
+  "student": false,
+  "seconds": 0.29575154097983614,
+  "python": "3.12.9",
+  "numpy": "2.2.4",
+  "scipy": "1.15.2",
+  "scikit_learn": "1.6.1",
+  "rows": 96
+}
