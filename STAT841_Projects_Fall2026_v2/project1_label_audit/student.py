@@ -26,8 +26,7 @@ def rank_with_votes(X_train, y_observed, X_validation, y_validation, p_oof, seed
     model = classifier().fit(X, y_observed)
     parameter_updates = estimate_label_flip_updates(model, X, y_observed)
     gains = estimate_balanced_accuracy_gains(model, parameter_updates, X_validation.T, y_validation)
-    weight = 500
-    print(disagreement.mean(), gains.mean())
+    
     return np.argsort(-(disagreement * gains), kind="stable")
 
 
@@ -58,5 +57,5 @@ def rank_with_probability_gap_and_uncertainty(
 
 # Select the ranking used by run.py.
 # rank = rank_with_probability_gap
-rank = rank_with_probability_gap_and_uncertainty
-# rank = rank_with_votes
+# rank = rank_with_probability_gap_and_uncertainty
+rank = rank_with_votes

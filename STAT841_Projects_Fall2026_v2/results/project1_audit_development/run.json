@@ -1,14 +1,14 @@
 {
   "release": "2.0",
   "project": 1,
-  "split": "development",
+  "split": "test",
   "seeds": [
     841,
     842,
     843
   ],
   "student": true,
-  "seconds": 0.449571916997229,
+  "seconds": 1.44695591600248,
   "python": "3.12.9",
   "numpy": "2.2.4",
   "scipy": "1.15.2",
